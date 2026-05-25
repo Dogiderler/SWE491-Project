@@ -1,0 +1,344 @@
+/* base */
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-light: #64748b;
+  --border: #e2e8f0;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+  font-size: 14px;
+}
+
+.app {
+  max-width: 1400px;
+  /* layout */
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* header */
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+/* search */
+.search-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.search-bar button {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-bar button:hover {
+  background-color: var(--primary-hover);
+}
+
+
+
+/* detail */
+.back-button {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.back-button:hover {
+  color: var(--primary-hover);
+}
+
+.detail-header {
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 0.5rem;
+}
+
+.detail-header h2 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin: 0;
+}
+
+.detail-grid-modern {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .detail-grid-modern {
+    grid-template-columns: 1fr 1fr;
+    /* 2 cols */
+  }
+}
+
+@media (min-width: 1200px) {
+  .detail-grid-modern {
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 cols */
+  }
+}
+
+.detail-card-compact {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.detail-card-compact:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.detail-card-compact h3 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.95rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scroll-content {
+  max-height: 400px;
+  /* height */
+  flex: 1;
+  overflow-y: auto;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-light);
+  padding-right: 0.5rem;
+}
+
+/* scrollbar */
+.scroll-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.scroll-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.scroll-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.scroll-content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-light);
+}
+
+.scroll-content strong {
+  color: var(--text);
+  background: rgba(37, 99, 235, 0.05);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.detail-card-compact.warning {
+  border-left: 4px solid var(--danger);
+}
+
+.detail-card-compact.warning h3 {
+  color: var(--danger);
+}
+
+.side-effects-list {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.side-effects-list li {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .detail-grid-modern {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* status */
+.status {
+  text-align: center;
+  color: var(--text-light);
+  padding: 2rem;
+  font-size: 0.95rem;
+}
+
+/* list */
+.drug-list {
+  margin-top: 0.5rem;
+}
+
+.list-header h2 {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.drug-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.drug-card-modern {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.drug-card-modern:hover {
+  border-color: var(--primary);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.drug-card-modern::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: var(--primary);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.drug-card-modern:hover::after {
+  opacity: 1;
+}
+
+.category-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: rgba(37, 99, 235, 0.08);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.4rem;
+}
+
+.drug-card-modern h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.generic-name-small {
+  margin: 0.15rem 0 0 0;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.view-details-btn {
+  background: #f8fafc;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+}
+
+.drug-card-modern:hover .view-details-btn {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.view-details-btn span {
+  transition: transform 0.2s;
+}
+
+.drug-card-modern:hover .view-details-btn span {
+  transform: translateX(2px);
+}
